@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Margin Control",
+  "version": "1.0.0",
+  "description": "Control page margins with keyboard shortcuts (Ctrl+M, then hjkl keys)",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-margin-control": {
+      "suggested_key": {
+        "default": "Ctrl+M",
+        "mac": "Ctrl+M"
+      },
+      "description": "Toggle margin control mode"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

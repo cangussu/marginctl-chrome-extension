@@ -1,0 +1,26 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="128" height="128" fill="#4a9eff" rx="24"/>
+
+  <!-- Margin representation - outer frame -->
+  <rect x="24" y="24" width="80" height="80" fill="none" stroke="white" stroke-width="3" rx="4"/>
+
+  <!-- Inner content area -->
+  <rect x="40" y="40" width="48" height="48" fill="white" opacity="0.3" rx="2"/>
+
+  <!-- Arrow indicators -->
+  <!-- Top arrow -->
+  <path d="M 64 16 L 64 24 M 60 20 L 64 16 L 68 20" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Right arrow -->
+  <path d="M 112 64 L 104 64 M 108 60 L 112 64 L 108 68" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Bottom arrow -->
+  <path d="M 64 112 L 64 104 M 60 108 L 64 112 L 68 108" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Left arrow -->
+  <path d="M 16 64 L 24 64 M 20 60 L 16 64 L 20 68" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Center text -->
+  <text x="64" y="72" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white" text-anchor="middle">M</text>
+</svg>
