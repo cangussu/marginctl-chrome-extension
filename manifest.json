@@ -3,6 +3,9 @@
   "name": "Margin Control",
   "version": "1.0.0",
   "description": "Control page margins with keyboard shortcuts (Ctrl+M, then hjkl keys)",
+  "permissions": [
+    "storage"
+  ],
   "content_scripts": [
     {
       "matches": ["<all_urls>"],

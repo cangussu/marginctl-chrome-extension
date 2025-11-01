@@ -22,6 +22,74 @@
       left: 0
     };
 
+    // Get current domain for persistence
+    function getCurrentDomain() {
+      try {
+        const url = new URL(window.location.href);
+        return url.hostname;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Save current settings for this domain
+    async function saveSettings() {
+      const domain = getCurrentDomain();
+      if (!domain) return;
+
+      const settings = {
+        margins: { ...margins },
+        mode: mode
+      };
+
+      try {
+        const key = `margin_settings_${domain}`;
+        await chrome.storage.local.set({ [key]: settings });
+        console.log('Saved settings for', domain, settings);
+        showSaveNotification();
+      } catch (error) {
+        console.error('Failed to save settings:', error);
+      }
+    }
+
+    // Load saved settings for this domain
+    async function loadSettings() {
+      const domain = getCurrentDomain();
+      if (!domain) return;
+
+      try {
+        const key = `margin_settings_${domain}`;
+        const result = await chrome.storage.local.get(key);
+
+        if (result[key]) {
+          const settings = result[key];
+          margins = { ...settings.margins };
+          mode = settings.mode || 'html';
+          applyMargins();
+          console.log('Loaded settings for', domain, settings);
+          return true;
+        }
+      } catch (error) {
+        console.error('Failed to load settings:', error);
+      }
+      return false;
+    }
+
+    // Show save notification
+    function showSaveNotification() {
+      if (!panelElement) return;
+
+      const notification = document.createElement('div');
+      notification.className = 'margin-save-notification';
+      notification.textContent = '✓ Saved for this domain';
+      panelElement.appendChild(notification);
+
+      setTimeout(() => {
+        notification.classList.add('fade-out');
+        setTimeout(() => notification.remove(), 300);
+      }, 2000);
+    }
+
     // Create and inject the panel UI
     function createPanel() {
       if (panelElement) return panelElement;
@@ -48,7 +116,7 @@
             <span class="margin-value" data-margin="left">0%</span>
           </div>
         </div>
-        <div class="margin-control-hint">hjkl: adjust | m: mode | ESC: dismiss</div>
+        <div class="margin-control-hint">hjkl: adjust | m: mode | s: save | ESC: dismiss</div>
       `;
 
       document.body.appendChild(panel);
@@ -234,6 +302,13 @@
             handled = true;
           }
           break;
+        case 's':
+          // Save settings for this domain
+          if (!event.ctrlKey && !event.shiftKey) {
+            saveSettings();
+            handled = true;
+          }
+          break;
         case 'escape':
           deactivate();
           handled = true;
@@ -259,6 +334,9 @@
     });
 
     console.log('Margin Control Extension loaded');
+
+    // Load saved settings for this domain
+    loadSettings();
   }
 
   // Wait for DOM to be ready

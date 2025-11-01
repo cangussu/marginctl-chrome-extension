@@ -14,6 +14,9 @@ A Chrome extension that lets you control page margins/padding using vim-style ke
   - **html mode**: Applies to document root (works for most sites)
   - **body mode**: Applies to body element (alternative for some sites)
   - **container mode**: Applies to app containers like #app (for SPAs like WhatsApp Web)
+- Press `s` to save current settings for this domain (margins + mode)
+  - Settings are automatically restored when you revisit the site
+  - Saved per domain (e.g., web.whatsapp.com, mail.google.com)
 - Central hover panel shows current margin values and active mode
 - Auto-dismisses after 3 seconds of inactivity
 - Press `ESC` to manually dismiss
@@ -63,10 +66,14 @@ If you don't want to convert the SVG, you can use any square PNG images and rena
    - `l` - increase right margin by 5%
    - `Shift+l` - decrease right margin by 5%
    - `m` - cycle through modes (html → body → container)
+   - `s` - save current settings for this domain
    - `ESC` - dismiss the panel
 5. The panel will auto-dismiss after 3 seconds of inactivity
 
-**Tip**: If margins don't seem to work on a specific site (like WhatsApp Web or Gmail), press `m` to cycle to a different mode!
+**Tips**:
+- If margins don't seem to work on a specific site (like WhatsApp Web or Gmail), press `m` to cycle to a different mode!
+- Once you find the right settings for a site, press `s` to save them. They'll be automatically applied next time you visit!
+- Saved settings are per-domain, so web.whatsapp.com and mail.google.com have separate settings
 
 ## Files
 
@@ -93,6 +100,10 @@ You can customize the following in `content.js`:
   - **html mode** (default): Best for traditional websites
   - **body mode**: Alternative for sites with specific styling
   - **container mode**: Targets app containers (#app, .app, [role="main"]) for SPAs
-- Changes are temporary and reset when you refresh the page
+- Settings persistence:
+  - Saved settings are stored locally using Chrome's storage API
+  - Settings are per-domain (hostname), not per-page
+  - Unsaved changes reset when you refresh the page
+  - Press `s` to save your preferred settings for each site
 - The extension works on all websites
 - Better for read mode than traditional margins - no scrollbar issues!
