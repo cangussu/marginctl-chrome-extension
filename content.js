@@ -116,7 +116,7 @@
             <span class="margin-value" data-margin="left">0%</span>
           </div>
         </div>
-        <div class="margin-control-hint">hjkl: adjust | m: mode | s: save | ESC: dismiss</div>
+        <div class="margin-control-hint">hjkl: adjust | m: mode | s: save | 0: reset | ESC: dismiss</div>
       `;
 
       document.body.appendChild(panel);
@@ -216,6 +216,16 @@
       resetTimeout();
     }
 
+    // Reset all margins to 0
+    function resetMargins() {
+      margins.top = 0;
+      margins.right = 0;
+      margins.bottom = 0;
+      margins.left = 0;
+      applyMargins();
+      resetTimeout();
+    }
+
     // Reset the auto-dismiss timeout
     function resetTimeout() {
       if (timeoutId) {
@@ -306,6 +316,13 @@
           // Save settings for this domain
           if (!event.ctrlKey && !event.shiftKey) {
             saveSettings();
+            handled = true;
+          }
+          break;
+        case '0':
+          // Reset all margins to 0
+          if (!event.ctrlKey && !event.shiftKey) {
+            resetMargins();
             handled = true;
           }
           break;

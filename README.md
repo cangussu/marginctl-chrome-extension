@@ -17,6 +17,7 @@ A Chrome extension that lets you control page margins/padding using vim-style ke
 - Press `s` to save current settings for this domain (margins + mode)
   - Settings are automatically restored when you revisit the site
   - Saved per domain (e.g., web.whatsapp.com, mail.google.com)
+- Press `0` to reset all margins to 0
 - Central hover panel shows current margin values and active mode
 - Auto-dismisses after 3 seconds of inactivity
 - Press `ESC` to manually dismiss
@@ -67,6 +68,7 @@ If you don't want to convert the SVG, you can use any square PNG images and rena
    - `Shift+l` - decrease right margin by 5%
    - `m` - cycle through modes (html → body → container)
    - `s` - save current settings for this domain
+   - `0` - reset all margins to 0%
    - `ESC` - dismiss the panel
 5. The panel will auto-dismiss after 3 seconds of inactivity
 
